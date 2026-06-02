@@ -3,8 +3,8 @@ import { defineAstroPaperConfig } from "./src/types/config";
 export default defineAstroPaperConfig({
   site: {
     url: "https://stanley-lucas.github.io",
-    title: "Stanley Lucas",
-    description: "A build log on systems, data engineering, and aerospace software.",
+    title: "Stan Space",
+    description: "A build log on systems, data engineering, and aerospace software — by Stanley Lucas.",
     author: "Stanley Lucas",
     profile: "https://github.com/stanley-lucas",
     ogImage: "default-og.jpg",
