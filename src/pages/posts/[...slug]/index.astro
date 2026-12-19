@@ -135,11 +135,11 @@ const ogImage = ogImageUrl
 
     {
       headings.some(h => h.depth === 2 || h.depth === 3) && (
-        <details class="xl:hidden my-6 rounded-lg border border-border">
+        <details class="border-border my-6 rounded-lg border xl:hidden">
           <summary class="cursor-pointer px-4 py-3 text-sm font-semibold select-none">
             On this page
           </summary>
-          <ul class="px-4 pb-4 pt-1 space-y-1 text-sm">
+          <ul class="space-y-1 px-4 pt-1 pb-4 text-sm">
             {headings
               .filter(h => h.depth === 2 || h.depth === 3)
               .map(h => (
@@ -189,7 +189,10 @@ const ogImage = ogImageUrl
 
   {
     headings.some(h => h.depth === 2 || h.depth === 3) && (
-      <aside class="fixed top-24 hidden w-52 max-h-[calc(100vh-8rem)] overflow-y-auto xl:block" style="left: calc(50% + 25rem)">
+      <aside
+        class="fixed top-24 hidden max-h-[calc(100vh-8rem)] w-52 overflow-y-auto xl:block"
+        style="left: calc(50% + 25rem)"
+      >
         <TableOfContents {headings} />
       </aside>
     )

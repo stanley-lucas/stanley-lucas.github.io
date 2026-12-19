@@ -26,7 +26,7 @@ That's the problem I built `ai-dev-kit` to solve.
 
 ## The real pain: code going everywhere
 
-Working with AI on real projects for long enough, you start to notice a specific failure mode. It's not that the agent writes bad code exactly — it's that it writes *inconsistent* code. You ask for a feature, you get something that works, but it doesn't look like anything else in the codebase. Types inferred instead of declared. Error handling done three different ways across three different files. Naming that made sense locally but clashes with the vocabulary you've been building for months.
+Working with AI on real projects for long enough, you start to notice a specific failure mode. It's not that the agent writes bad code exactly — it's that it writes _inconsistent_ code. You ask for a feature, you get something that works, but it doesn't look like anything else in the codebase. Types inferred instead of declared. Error handling done three different ways across three different files. Naming that made sense locally but clashes with the vocabulary you've been building for months.
 
 I call this the "everything everywhere" problem. Each session, Claude arrived without memory of the last one. Each request was an opportunity for the model to make new choices — choices that piled up as inconsistencies, as divergence, as entropy you had to manually fight to contain.
 
@@ -54,7 +54,7 @@ It doesn't touch anything it shouldn't. Scripts never overwrite files that alrea
 
 The design came from one insight: some rules are universal, some are project-specific.
 
-Universal rules belong in `~/.claude/CLAUDE.md`. They apply to every project Claude touches on this machine. Formatting conventions, commit structure, test philosophy, what I *never* do — all of it lives there, loaded automatically at session start.
+Universal rules belong in `~/.claude/CLAUDE.md`. They apply to every project Claude touches on this machine. Formatting conventions, commit structure, test philosophy, what I _never_ do — all of it lives there, loaded automatically at session start.
 
 Project-specific context — what the stack is, what the entities are called, where tests live, what commands to run — belongs in the project's own `CLAUDE.md`. That file is generated from a template on first bootstrap and then customized once.
 
@@ -98,13 +98,13 @@ The slash commands are where the workflow lives.
 
 The rest are mechanical:
 
-| Command | What it does |
-|---------|-------------|
-| `/commit` | Lints changed files, stages, generates a conventional commit message |
-| `/push` | Pushes to remote, handles upstream setup for new branches |
-| `/pr` | Lints, type-checks, pushes, creates the PR via `gh` |
-| `/sync-docs` | Updates roadmap and PRD docs after significant work |
-| `/release` | Version bump, tag, GitHub release |
+| Command      | What it does                                                         |
+| ------------ | -------------------------------------------------------------------- |
+| `/commit`    | Lints changed files, stages, generates a conventional commit message |
+| `/push`      | Pushes to remote, handles upstream setup for new branches            |
+| `/pr`        | Lints, type-checks, pushes, creates the PR via `gh`                  |
+| `/sync-docs` | Updates roadmap and PRD docs after significant work                  |
+| `/release`   | Version bump, tag, GitHub release                                    |
 
 All of them operate within the rules defined in the global CLAUDE.md. Consistent across every project without thinking about it.
 

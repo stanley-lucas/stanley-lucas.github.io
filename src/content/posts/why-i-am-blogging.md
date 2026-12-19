@@ -11,7 +11,7 @@ tags:
 
 I've been thinking about this for a while.
 
-Not the blogging part — the *why* part.
+Not the blogging part — the _why_ part.
 
 I'm a Computer Engineer and an Air Traffic Controller based in Curitiba, Brazil. I operate safety-critical systems for a living. I also build software — and I have a long-term goal that most people would call unrealistic: contributing to aerospace software engineering at the highest level possible.
 
