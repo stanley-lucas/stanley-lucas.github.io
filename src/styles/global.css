@@ -20,18 +20,6 @@
   }
 }
 
-@utility max-w-app {
-  @apply max-w-3xl;
-}
-
-@utility app-layout {
-  @apply max-w-app mx-auto w-full px-4;
-}
-
-@utility active-nav {
-  @apply underline decoration-1 underline-offset-4;
-}
-
 :target {
   scroll-margin-block: 1rem;
 }

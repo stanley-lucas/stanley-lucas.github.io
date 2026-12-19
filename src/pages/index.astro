@@ -2,36 +2,22 @@
 import { getCollection } from "astro:content";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
 import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
-import IconMoon from "@/assets/icons/IconMoon.svg";
-import IconSunHigh from "@/assets/icons/IconSunHigh.svg";
 import { getPostUrl } from "@/utils/getPostPaths";
 import { getSortedPosts } from "@/utils/getSortedPosts";
-import { getAssetPath } from "@/utils/withBase";
 import config from "@/config";
-import "@/styles/portfolio.css";
 
 const locale = Astro.currentLocale ?? config.site.lang;
 const homePath = getRelativeLocaleUrl(locale, "");
 const postsPath = getRelativeLocaleUrl(locale, "posts/");
 const projectsPath = getRelativeLocaleUrl(locale, "projects/");
-const aboutPath = getRelativeLocaleUrl(locale, "about/");
-const rssPath = getAssetPath("rss.xml");
 const posts = getSortedPosts(await getCollection("posts"));
 const recentPosts = posts.slice(0, 3);
 const dateFormat = new Intl.DateTimeFormat(locale, {
   dateStyle: "medium",
   timeZone: config.site.timezone,
-});
-
-const contactLabels = new Map([
-  ["github", "GitHub"],
-  ["linkedin", "LinkedIn"],
-  ["mail", "Email"],
-]);
-const contactLinks = config.socials.flatMap(({ name, url }) => {
-  const label = contactLabels.get(name);
-  return label ? [{ url, label }] : [];
 });
 
 const cases = [
@@ -94,260 +80,207 @@ const aviationPost = posts.find(({ id }) => id === "why-i-am-blogging");
 <Layout
   title="Stanley Lucas | Product, Software & Aviation"
   description="Stanley Lucas is a computer engineer and air traffic controller in Brazil who turns operational problems into working software with AI tools."
-  bodyClass="portfolio-page"
 >
-  <div class="portfolio">
-    <a class="portfolio-skip" href="#main-content">Skip to content</a>
+  <Header />
 
-    <header class="portfolio-header">
-      <div class="portfolio-wrap header-inner">
-        <a class="portfolio-brand" href={homePath} aria-current="page">
-          <span class="brand-mark" aria-hidden="true"></span>
-          Stanley Lucas
-        </a>
-        <nav class="portfolio-nav" aria-label="Main navigation">
-          <a href="#what-i-do">What I do</a>
-          <a href="#work">Portfolio</a>
-          <a href={postsPath}>Writing</a>
-          <a href={aboutPath}>About</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        {
-          config.features.lightAndDarkMode && (
-            <button
-              id="theme-btn"
-              class="portfolio-theme"
-              type="button"
-              aria-label="Dark theme"
-              aria-pressed="false"
-            >
-              <IconMoon class="theme-moon" aria-hidden="true" />
-              <IconSunHigh class="theme-sun" aria-hidden="true" />
-            </button>
-          )
-        }
+  <main id="main-content" tabindex="-1" data-home-path={homePath}>
+    <section class="portfolio-wrap hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="portfolio-label hero-location">Curitiba, Brazil</p>
+        <h1 id="hero-title">Stanley Lucas<span>.</span></h1>
+        <p class="hero-roles">
+          Computer engineer, air&nbsp;traffic&nbsp;controller, and aeronautical
+          English instructor.
+        </p>
+        <p class="hero-intro">
+          I turn problems from demanding day-to-day work into software people
+          can use. I define what the first version must solve, build it with AI
+          tools, and teach people to use it.
+        </p>
+        <div class="hero-links">
+          <a class="portfolio-button" href="#what-i-do">
+            What I do <IconArrowRight aria-hidden="true" />
+          </a>
+          <a class="portfolio-link" href="#contact">
+            Get in touch <IconArrowRight aria-hidden="true" />
+          </a>
+        </div>
       </div>
-    </header>
+      <div class="airspace" aria-hidden="true">
+        <div class="airspace-grid">
+          <i class="radar-line radar-line-one"></i>
+          <i class="radar-line radar-line-two"></i>
+          <i class="radar-line radar-line-three"></i>
+          <i class="radar-beacon radar-beacon-one"></i>
+          <i class="radar-beacon radar-beacon-two"></i>
+          <i class="radar-beacon radar-beacon-three"></i>
+        </div>
+      </div>
+    </section>
 
-    <main id="main-content" tabindex="-1" data-home-path={homePath}>
-      <section class="portfolio-wrap hero" aria-labelledby="hero-title">
-        <div class="hero-content">
-          <p class="portfolio-label hero-location">Curitiba, Brazil</p>
-          <h1 id="hero-title">Stanley Lucas<span>.</span></h1>
-          <p class="hero-roles">
-            Computer engineer, air&nbsp;traffic&nbsp;controller, and
-            aeronautical English instructor.
-          </p>
-          <p class="hero-intro">
-            I turn problems from demanding day-to-day work into software people
-            can use. I define what the first version must solve, build it with
-            AI tools, and teach people to use it.
-          </p>
-          <div class="hero-links">
-            <a class="portfolio-button" href="#what-i-do">
-              What I do <IconArrowRight aria-hidden="true" />
-            </a>
-            <a class="portfolio-link" href="#contact">
-              Get in touch <IconArrowRight aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-        <div class="airspace" aria-hidden="true">
-          <div class="airspace-grid">
-            <i class="radar-line radar-line-one"></i>
-            <i class="radar-line radar-line-two"></i>
-            <i class="radar-line radar-line-three"></i>
-            <i class="radar-beacon radar-beacon-one"></i>
-            <i class="radar-beacon radar-beacon-two"></i>
-            <i class="radar-beacon radar-beacon-three"></i>
-          </div>
-        </div>
-      </section>
+    <section
+      id="what-i-do"
+      class="portfolio-wrap portfolio-section"
+      aria-labelledby="what-i-do-title"
+    >
+      <div class="section-heading">
+        <h2 id="what-i-do-title">What I do</h2>
+      </div>
+      <ul class="capability-grid">
+        {
+          capabilities.map(({ title, body, proof }) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{body}</p>
+              <p class="capability-proof">{proof}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
 
-      <section
-        id="what-i-do"
-        class="portfolio-wrap portfolio-section"
-        aria-labelledby="what-i-do-title"
-      >
-        <div class="section-heading">
-          <h2 id="what-i-do-title">What I do</h2>
-        </div>
-        <ul class="capability-grid">
-          {
-            capabilities.map(({ title, body, proof }) => (
-              <li>
-                <h3>{title}</h3>
-                <p>{body}</p>
-                <p class="capability-proof">{proof}</p>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-
-      <section
-        id="work"
-        class="portfolio-wrap portfolio-section"
-        aria-labelledby="work-title"
-      >
-        <div class="section-heading">
-          <h2 id="work-title">Portfolio</h2>
-        </div>
-        <div class="project-grid">
-          {
-            cases.map(project => (
-              <article class="project-card" aria-labelledby={project.id}>
-                <div class:list={["project-visual", project.id]}>
-                  <ol class="pipeline" aria-label={project.stepsLabel}>
-                    {project.steps.map(step => (
-                      <li>{step}</li>
-                    ))}
-                  </ol>
-                </div>
-                <div class="project-content">
-                  <p class="portfolio-label">{project.category}</p>
-                  <h3 id={project.id}>{project.name}</h3>
-                  <dl class="project-details">
-                    <div>
-                      <>
-                        <dt>Problem</dt>
-                        <dd>{project.problem}</dd>
-                      </>
-                    </div>
-                    <div>
-                      <>
-                        <dt>Approach</dt>
-                        <dd>{project.approach}</dd>
-                      </>
-                    </div>
-                  </dl>
-                  {project.status && (
-                    <p class="project-status">{project.status}</p>
-                  )}
-                  <div class="project-links">
+    <section
+      id="work"
+      class="portfolio-wrap portfolio-section"
+      aria-labelledby="work-title"
+    >
+      <div class="section-heading">
+        <h2 id="work-title">Portfolio</h2>
+      </div>
+      <div class="project-grid">
+        {
+          cases.map(project => (
+            <article class="project-card" aria-labelledby={project.id}>
+              <div class:list={["project-visual", project.id]}>
+                <ol class="pipeline" aria-label={project.stepsLabel}>
+                  {project.steps.map(step => (
+                    <li>{step}</li>
+                  ))}
+                </ol>
+              </div>
+              <div class="project-content">
+                <p class="portfolio-label">{project.category}</p>
+                <h3 id={project.id}>{project.name}</h3>
+                <dl class="project-details">
+                  <div>
+                    <>
+                      <dt>Problem</dt>
+                      <dd>{project.problem}</dd>
+                    </>
+                  </div>
+                  <div>
+                    <>
+                      <dt>Approach</dt>
+                      <dd>{project.approach}</dd>
+                    </>
+                  </div>
+                </dl>
+                {project.status && (
+                  <p class="project-status">{project.status}</p>
+                )}
+                <div class="project-links">
+                  <a
+                    class="portfolio-link"
+                    href={`${projectsPath}#${project.id}`}
+                    aria-label={`Read the ${project.name} case study`}
+                  >
+                    Case study <IconArrowRight aria-hidden="true" />
+                  </a>
+                  {project.repository && (
                     <a
                       class="portfolio-link"
-                      href={`${projectsPath}#${project.id}`}
-                      aria-label={`Read the ${project.name} case study`}
+                      href={project.repository}
+                      aria-label={`${project.name} on GitHub`}
                     >
-                      Case study <IconArrowRight aria-hidden="true" />
+                      GitHub <IconArrowRight aria-hidden="true" />
                     </a>
-                    {project.repository && (
-                      <a
-                        class="portfolio-link"
-                        href={project.repository}
-                        aria-label={`${project.name} on GitHub`}
-                      >
-                        GitHub <IconArrowRight aria-hidden="true" />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </section>
-
-      <section
-        id="aviation"
-        class="portfolio-wrap portfolio-section"
-        aria-labelledby="aviation-title"
-      >
-        <div class="aviation-panel">
-          <div>
-            <h2 id="aviation-title">Air traffic control</h2>
-          </div>
-          <div>
-            <p>
-              As an air traffic controller, I work with real-time radar
-              information in a safety-critical environment. Managing several
-              aircraft at once gave me a practical understanding of situational
-              awareness and how much timely, reliable information matters.
-            </p>
-            <p>
-              I also teach aeronautical English, the language used in aviation
-              communications.
-            </p>
-            {
-              aviationPost && (
-                <a
-                  class="portfolio-link"
-                  href={getPostUrl(
-                    aviationPost.id,
-                    aviationPost.filePath,
-                    locale
                   )}
-                >
-                  How ATC shapes my engineering{" "}
-                  <IconArrowRight aria-hidden="true" />
-                </a>
-              )
-            }
-            <p class="aviation-related">
-              Related aviation tool <a
-                class="portfolio-link"
-                href="https://vector.maverickatc.app/"
-                >Vector <IconArrowRight aria-hidden="true" /></a
-              >
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section
-        class="portfolio-wrap portfolio-section writing-section"
-        aria-labelledby="writing-title"
-      >
-        <div class="section-heading">
-          <div>
-            <h2 id="writing-title">Writing</h2>
-            <p>Build logs and engineering decisions from Stan Space.</p>
-          </div>
-          <a class="portfolio-link" href={postsPath}
-            >All articles <IconArrowRight aria-hidden="true" /></a
-          >
-        </div>
-        <ul class="writing-list">
-          {
-            recentPosts.map(post => (
-              <li>
-                <a href={getPostUrl(post.id, post.filePath, locale)}>
-                  <time datetime={post.data.pubDatetime.toISOString()}>
-                    {dateFormat.format(post.data.pubDatetime)}
-                  </time>
-                  <span>{post.data.title}</span>
-                  <IconArrowRight aria-hidden="true" />
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-    </main>
-
-    <footer id="contact" class="portfolio-footer">
-      <div class="portfolio-wrap footer-inner">
-        <h2>Get in touch</h2>
-        <ul aria-label="Contact and updates">
-          {
-            contactLinks.map(({ label, url }) => (
-              <li>
-                <a class="portfolio-link" href={url}>
-                  {label} <IconArrowRight aria-hidden="true" />
-                </a>
-              </li>
-            ))
-          }
-          <li>
-            <a class="portfolio-link" href={rssPath}
-              >RSS feed <IconArrowRight aria-hidden="true" /></a
-            >
-          </li>
-        </ul>
+                </div>
+              </div>
+            </article>
+          ))
+        }
       </div>
-    </footer>
-  </div>
+    </section>
+
+    <section
+      id="aviation"
+      class="portfolio-wrap portfolio-section"
+      aria-labelledby="aviation-title"
+    >
+      <div class="aviation-panel">
+        <div>
+          <h2 id="aviation-title">Air traffic control</h2>
+        </div>
+        <div>
+          <p>
+            As an air traffic controller, I work with real-time radar
+            information in a safety-critical environment. Managing several
+            aircraft at once gave me a practical understanding of situational
+            awareness and how much timely, reliable information matters.
+          </p>
+          <p>
+            I also teach aeronautical English, the language used in aviation
+            communications.
+          </p>
+          {
+            aviationPost && (
+              <a
+                class="portfolio-link"
+                href={getPostUrl(
+                  aviationPost.id,
+                  aviationPost.filePath,
+                  locale
+                )}
+              >
+                How ATC shapes my engineering{" "}
+                <IconArrowRight aria-hidden="true" />
+              </a>
+            )
+          }
+          <p class="aviation-related">
+            Related aviation tool <a
+              class="portfolio-link"
+              href="https://vector.maverickatc.app/"
+              >Vector <IconArrowRight aria-hidden="true" /></a
+            >
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="portfolio-wrap portfolio-section writing-section"
+      aria-labelledby="writing-title"
+    >
+      <div class="section-heading">
+        <div>
+          <h2 id="writing-title">Writing</h2>
+          <p>Build logs and engineering decisions from Stan Space.</p>
+        </div>
+        <a class="portfolio-link" href={postsPath}
+          >All articles <IconArrowRight aria-hidden="true" /></a
+        >
+      </div>
+      <ul class="writing-list">
+        {
+          recentPosts.map(post => (
+            <li>
+              <a href={getPostUrl(post.id, post.filePath, locale)}>
+                <time datetime={post.data.pubDatetime.toISOString()}>
+                  {dateFormat.format(post.data.pubDatetime)}
+                </time>
+                <span>{post.data.title}</span>
+                <IconArrowRight aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </main>
+
+  <Footer />
 </Layout>
 
 <script>

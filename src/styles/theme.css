@@ -13,22 +13,59 @@
 /* Light theme */
 :root,
 [data-theme="light"] {
-  --background: #ffffff;
-  --foreground: #141414;
-  --accent: #005288;
-  --accent-foreground: #ffffff;
-  --muted: #e5e7eb;
-  --muted-foreground: #6b7280;
-  --border: #e5e7eb;
+  --paper: #f7f5ee;
+  --ink: #202822;
+  --quiet: #4e5a52;
+  --line: #cbcfc3;
+  --signal: #9e391d;
+  --button: #24382e;
+  --button-ink: #fffdf6;
+  --card: #fdfbf6;
+  --arbitflux: #e5e9dc;
+  --arbitflux-ink: #2b4a3b;
+  --arbitflux-line: #839388;
+  --falcon: #f1ded0;
+  --falcon-ink: #73371e;
+  --falcon-line: #ad7b65;
+  --aviation: #e7ebe0;
+  --console: #252f32;
+  --console-ink: #e5ece8;
+  --console-line: #596769;
+  --console-signal: #f4a478;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --accent: var(--signal);
+  --accent-foreground: #fffdf6;
+  --muted: #e9e7db;
+  --muted-foreground: var(--quiet);
+  --border: var(--line);
 }
 
 /* Dark theme */
 [data-theme="dark"] {
-  --background: #111111;
-  --foreground: #f0f0f0;
-  --accent: #00a8e8;
-  --accent-foreground: #ffffff;
-  --muted: #1f1f1f;
-  --muted-foreground: #9ca3af;
-  --border: #2a2a2a;
+  --paper: #1d2522;
+  --ink: #f5f1e6;
+  --quiet: #bfc8bd;
+  --line: #59685e;
+  --signal: #ffb28c;
+  --button: #dbe6d1;
+  --button-ink: #1f2e25;
+  --card: #272f2b;
+  --arbitflux: #33453b;
+  --arbitflux-ink: #e0ecdf;
+  --arbitflux-line: #8f9f8e;
+  --falcon: #492f29;
+  --falcon-ink: #ffdfc9;
+  --falcon-line: #ac8979;
+  --aviation: #26372f;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --accent: var(--signal);
+  --accent-foreground: #1f2e25;
+  --muted: #2e3a34;
+  --muted-foreground: var(--quiet);
+  --border: var(--line);
 }

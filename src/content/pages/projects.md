@@ -1,5 +1,5 @@
 ---
-title: "Projects"
+title: "Portfolio"
 description: "Portfolio of Stanley Lucas: the problem, the decisions, and the result of each project."
 ---
 

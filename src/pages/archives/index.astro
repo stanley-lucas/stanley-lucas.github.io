@@ -3,7 +3,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Header from "@/components/Header.astro";
-import Breadcrumb from "@/components/Breadcrumb.astro";
+import BlogNav from "@/components/BlogNav.astro";
 import Main from "@/components/Main.astro";
 import Footer from "@/components/Footer.astro";
 import Card from "@/components/Card.astro";
@@ -30,9 +30,8 @@ const monthFormatter = new Intl.DateTimeFormat(locale, { month: "long" });
 <Layout title={`${t.pages.archivesTitle} | ${config.site.title}`}>
   <Header />
 
-  <Breadcrumb />
-
   <Main pageTitle={t.pages.archivesTitle} pageDesc={t.pages.archivesDesc}>
+    <BlogNav slot="nav" current="archives" />
     {
       Object.entries(
         getPostsByGroupCondition(filteredPosts, post =>
@@ -42,7 +41,7 @@ const monthFormatter = new Intl.DateTimeFormat(locale, { month: "long" });
         .sort(([yearA], [yearB]) => Number(yearB) - Number(yearA))
         .map(([year, yearGroup]) => (
           <div>
-            <span class="text-2xl font-bold">{year}</span>
+            <span class="archive-year">{year}</span>
             <sup class="text-muted-foreground text-sm">{yearGroup.length}</sup>
             {Object.entries(
               getPostsByGroupCondition(
@@ -52,18 +51,16 @@ const monthFormatter = new Intl.DateTimeFormat(locale, { month: "long" });
             )
               .sort(([monthA], [monthB]) => Number(monthB) - Number(monthA))
               .map(([month, monthGroup]) => (
-                <div class="flex flex-col sm:flex-row">
-                  <div class="mt-6 min-w-36 text-lg sm:my-6">
-                    <span class="font-bold">
-                      {monthFormatter.format(
-                        new Date(2000, Number(month) - 1, 1)
-                      )}
-                    </span>
+                <div class="archive-month">
+                  <p>
+                    {monthFormatter.format(
+                      new Date(2000, Number(month) - 1, 1)
+                    )}
                     <sup class="text-muted-foreground text-xs">
                       {monthGroup.length}
                     </sup>
-                  </div>
-                  <ul>
+                  </p>
+                  <ul class="writing-list">
                     {monthGroup
                       .sort(
                         (a, b) =>
