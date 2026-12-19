@@ -40,8 +40,8 @@ proving the baseline is insufficient first.
 
 **Everything is documented publicly.** Every post in this series is a paper trail of
 my reasoning. An engineer reading this code on GitHub can follow the git history and
-read the corresponding post to understand *why* each decision was made, not just
-*what* was done.
+read the corresponding post to understand _why_ each decision was made, not just
+_what_ was done.
 
 ## What we're building
 
@@ -67,13 +67,13 @@ database, seeds it with historical data, and serves both the API and the dashboa
 I spent time on these decisions because this is a portfolio project — the stack is
 part of the argument.
 
-| Tool | Why I chose it | What I rejected |
-|---|---|---|
-| **FastAPI** | Async-first, auto OpenAPI docs, Pydantic validation baked in | Flask (no async or validation), Django (too much for a data API) |
-| **PostgreSQL** | Relational integrity, excellent index tooling, TimescaleDB-compatible | MongoDB (can't join across launch/core/pad data cleanly) |
-| **TimescaleDB** *(Phase 2)* | Native time-series compression, `time_bucket()` queries | InfluxDB (separate ecosystem), plain PG before it's measured |
-| **Pandas** | Industry standard for aerospace data wrangling | Polars (valid, but less recognizable on a resume right now) |
-| **Streamlit** | Python-native, fast iteration, zero JavaScript | Dash (overkill), Grafana (not Python) |
+| Tool                        | Why I chose it                                                        | What I rejected                                                  |
+| --------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------- |
+| **FastAPI**                 | Async-first, auto OpenAPI docs, Pydantic validation baked in          | Flask (no async or validation), Django (too much for a data API) |
+| **PostgreSQL**              | Relational integrity, excellent index tooling, TimescaleDB-compatible | MongoDB (can't join across launch/core/pad data cleanly)         |
+| **TimescaleDB** _(Phase 2)_ | Native time-series compression, `time_bucket()` queries               | InfluxDB (separate ecosystem), plain PG before it's measured     |
+| **Pandas**                  | Industry standard for aerospace data wrangling                        | Polars (valid, but less recognizable on a resume right now)      |
+| **Streamlit**               | Python-native, fast iteration, zero JavaScript                        | Dash (overkill), Grafana (not Python)                            |
 
 A note on TimescaleDB: I deliberately deferred it. The correct engineering answer to
 "should I use a specialized time-series database?" is "measure first." Starting with

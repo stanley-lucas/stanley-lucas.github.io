@@ -1,44 +1,30 @@
 ---
 title: "About"
-description: "Computer engineer with a deep interest in space systems and the engineering behind them."
+description: "Stanley Lucas, computer engineer and air traffic controller in Curitiba, Brazil, turns operational problems into working software."
 ---
 
-I’m Stanley Lucas, an Air Traffic Controller and Computer Engineer based in Brazil, focused on building reliable systems for complex operational environments.
+I’m Stanley Lucas, a computer engineer and air traffic controller in Curitiba, Brazil.
 
-My background combines aviation operations, software engineering, and academic research in physics and astrophysics — experiences that shaped my interest in aerospace systems, real-time infrastructure, and large-scale engineering problems.
+I turn problems from demanding day-to-day work into software people can use.
 
-Working in air traffic control gave me direct exposure to safety-critical operations where reliability, situational awareness, and decision-making matter every second. Over time, that environment pushed me deeper into software development and the engineering behind the systems that support modern aviation and aerospace operations.
+I have worked radar approach control since 2019. The job is to keep several aircraft moving safely when the plan changes every minute. I have also trained more than ten controllers to full qualification, and I teach aeronautical English.
 
-Today, I build projects centered around:
-- simulation systems
-- telemetry and data pipelines
-- backend infrastructure
-- observability platforms
-- real-time and distributed systems
-- aerospace and air traffic control technology
+That work shaped how I build software. I start with the person doing the job: what they need to decide, what they can’t see, and what goes wrong when the information is late.
 
-My current work is less about building apps and more about understanding how to design systems that are robust, observable, and operationally reliable.
+## How I can help
 
----
+- **Define the first version.** I talk to the people who will use it, write down the rules they work by, and separate what is needed now from what can wait.
+- **Build it with AI tools.** I make prototypes people can try, and I set up AI agents with separate roles for research, content, and code. I review what they deliver.
+- **Put it to work.** I test it in real use, write clear guides, and train the people who will depend on it.
 
-## Why this blog
+I work in English (ICAO Level 6, the highest rating) and Portuguese. You can see some of my projects in the [portfolio](/projects/).
 
-This blog documents my transition from operational aviation into aerospace-focused engineering.
+## What I write about
 
-I write about:
-- aerospace and aviation systems
-- air traffic control technology
-- software engineering and architecture
-- telemetry, simulation, and observability
-- engineering trade-offs and system design
-- personal projects and technical experiments
-
-Some posts are deep dives into systems I’m building. Others are reflections on engineering decisions, operational thinking, and technologies that I believe will shape the future of aerospace systems.
-
-Writing is part of how I learn. It forces me to think more clearly, question assumptions, and document the reasoning behind the systems I build.
+Building products, software decisions, working with AI tools, and what air traffic control taught me about all three. Some posts are build logs, including the parts that didn’t work.
 
 ## Get in touch
 
-- GitHub: [stanley-lucas](https://github.com/stanley-lucas)
-- LinkedIn: [stanley-lucas-dev](https://www.linkedin.com/in/stanley-lucas-dev/)
-- Twitter/X: [@stanleylucasdev](https://x.com/stanleylucasdev)
+- [LinkedIn](https://www.linkedin.com/in/stanley-mairon-lucas/)
+- [GitHub](https://github.com/stanley-lucas)
+- [X](https://x.com/stanleylucasatc)

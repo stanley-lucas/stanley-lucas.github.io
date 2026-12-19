@@ -17,13 +17,13 @@ Live at **[stanley-lucas.github.io](https://stanley-lucas.github.io)**.
 
 ## Stack
 
-| | |
-|---|---|
-| Framework | [Astro](https://astro.build/) + [AstroPaper](https://github.com/satnaing/astro-paper) |
-| Language | TypeScript |
-| Styling | TailwindCSS |
-| Comments | [Giscus](https://giscus.app/) |
-| Deployment | Cloudflare Pages |
+|            |                                                                                       |
+| ---------- | ------------------------------------------------------------------------------------- |
+| Framework  | [Astro](https://astro.build/) + [AstroPaper](https://github.com/satnaing/astro-paper) |
+| Language   | TypeScript                                                                            |
+| Styling    | TailwindCSS                                                                           |
+| Comments   | [Giscus](https://giscus.app/)                                                         |
+| Deployment | Cloudflare Pages                                                                      |
 
 ## Running locally
 
