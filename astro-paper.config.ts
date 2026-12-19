@@ -30,7 +30,7 @@ export default defineAstroPaperConfig({
   },
   socials: [
     { name: "github",   url: "https://github.com/stanley-lucas" },
-    { name: "x",        url: "https://x.com/stanleylucasdev" },
+    { name: "x",        url: "https://x.com/stanleylucasatc" },
     { name: "linkedin", url: "https://www.linkedin.com/in/stanley-mairon-lucas/" },
     { name: "mail",     url: "mailto:stanleymairon1@gmail.com" },
   ],

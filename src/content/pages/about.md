@@ -27,4 +27,4 @@ Building products, software decisions, working with AI tools, and what air traff
 
 - [LinkedIn](https://www.linkedin.com/in/stanley-mairon-lucas/)
 - [GitHub](https://github.com/stanley-lucas)
-- [X](https://x.com/stanleylucasdev)
+- [X](https://x.com/stanleylucasatc)
