@@ -1,0 +1,694 @@
+body.portfolio-page {
+  --paper: #f7f5ee;
+  --ink: #202822;
+  --quiet: #4e5a52;
+  --line: #cbcfc3;
+  --signal: #9e391d;
+  --button: #24382e;
+  --button-ink: #fffdf6;
+  --card: #fdfbf6;
+  --arbitflux: #e5e9dc;
+  --arbitflux-ink: #2b4a3b;
+  --arbitflux-line: #839388;
+  --falcon: #f1ded0;
+  --falcon-ink: #73371e;
+  --falcon-line: #ad7b65;
+  --aviation: #e7ebe0;
+  --console: #252f32;
+  --console-ink: #e5ece8;
+  --console-line: #596769;
+  --console-signal: #f4a478;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+[data-theme="dark"] body.portfolio-page {
+  --paper: #1d2522;
+  --ink: #f5f1e6;
+  --quiet: #bfc8bd;
+  --line: #59685e;
+  --signal: #ffb28c;
+  --button: #dbe6d1;
+  --button-ink: #1f2e25;
+  --card: #272f2b;
+  --arbitflux: #33453b;
+  --arbitflux-ink: #e0ecdf;
+  --arbitflux-line: #8f9f8e;
+  --falcon: #492f29;
+  --falcon-ink: #ffdfc9;
+  --falcon-line: #ac8979;
+  --aviation: #26372f;
+}
+
+.portfolio {
+  font-family: var(--font-app), system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+.portfolio a:focus-visible,
+.portfolio button:focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 4px;
+}
+
+.portfolio-wrap {
+  width: min(100% - 5rem, 72rem);
+  margin-inline: auto;
+}
+
+.portfolio-skip {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 1rem;
+  z-index: 3;
+  padding: 0.6rem 0.9rem;
+  transform: translateY(-200%);
+  background: var(--button);
+  color: var(--button-ink);
+}
+
+.portfolio-skip:focus {
+  transform: translateY(0);
+}
+
+.portfolio-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner,
+.portfolio-brand,
+.portfolio-nav {
+  display: flex;
+  align-items: center;
+}
+
+.header-inner {
+  min-height: 4.6rem;
+  gap: 1.8rem;
+}
+
+.portfolio-brand {
+  min-height: 2.75rem;
+  gap: 0.65rem;
+  margin-inline-end: auto;
+  font-size: 1.06rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  position: relative;
+  width: 0.9rem;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  border: 1px solid var(--signal);
+}
+
+.brand-mark::after {
+  position: absolute;
+  inset: 0.2rem;
+  content: "";
+  background: var(--signal);
+}
+
+.portfolio-nav {
+  gap: clamp(1rem, 2.7vw, 2.35rem);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.portfolio-nav a {
+  display: grid;
+  min-height: 2.75rem;
+  place-items: center;
+}
+
+.portfolio-nav a:hover,
+.portfolio-link:hover,
+.writing-list a:hover {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.portfolio-theme {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+
+.portfolio-theme:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.portfolio-theme svg,
+.portfolio-button svg,
+.portfolio-link svg,
+.writing-list svg {
+  width: 1.14rem;
+  height: 1.14rem;
+  flex: none;
+}
+
+.portfolio-theme .theme-sun,
+[data-theme="dark"] .portfolio-theme .theme-moon {
+  display: none;
+}
+
+[data-theme="dark"] .portfolio-theme .theme-sun {
+  display: block;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2.25rem, 6vw, 6rem);
+  padding-block: clamp(4.5rem, 6vw, 6rem);
+}
+
+.portfolio-label {
+  color: var(--signal);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.hero-location {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.hero-location::before {
+  width: 1.5rem;
+  height: 1px;
+  background: currentColor;
+  content: "";
+}
+
+.hero h1 {
+  margin-block: 0.65rem 1.25rem;
+  font-size: clamp(3.75rem, 7.1vw, 6.35rem);
+  font-weight: 600;
+  letter-spacing: -0.083em;
+  line-height: 0.98;
+}
+
+.hero h1 span {
+  color: var(--signal);
+}
+
+.hero-roles {
+  max-width: 32ch;
+  font-size: clamp(1.32rem, 2.35vw, 2.05rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.hero-intro {
+  max-width: 44ch;
+  text-wrap: pretty;
+  margin-top: 1.05rem;
+  color: var(--quiet);
+  font-size: 1.07rem;
+}
+
+.hero-links,
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.55rem;
+}
+
+.hero-links {
+  margin-top: 1.6rem;
+}
+
+.portfolio-button,
+.portfolio-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.portfolio-button {
+  padding: 0.56rem 0.85rem 0.56rem 1rem;
+  border: 1px solid var(--button);
+  border-radius: 0.38rem;
+  background: var(--button);
+  color: var(--button-ink);
+}
+
+.portfolio-button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.airspace {
+  display: grid;
+  min-width: 0;
+  height: clamp(20rem, 30vw, 25rem);
+  overflow: hidden;
+  place-items: center;
+  border: 1px solid #3e4848;
+  border-radius: 0.55rem;
+  background: var(--console);
+}
+
+.airspace-grid {
+  position: relative;
+  width: calc(100% - 2.5rem);
+  height: calc(100% - 2.5rem);
+  overflow: hidden;
+  border: 1px solid var(--console-line);
+  background:
+    radial-gradient(
+      circle at 53% 51%,
+      transparent 12%,
+      #637173 12.3%,
+      transparent 12.7%,
+      transparent 24%,
+      #637173 24.3%,
+      transparent 24.7%,
+      transparent 36%,
+      #637173 36.3%,
+      transparent 36.7%,
+      transparent 48%,
+      #637173 48.3%,
+      transparent 48.7%
+    ),
+    repeating-linear-gradient(to bottom, transparent 0 29px, #3b4849 29px 30px),
+    repeating-linear-gradient(to right, transparent 0 29px, #3b4849 29px 30px),
+    radial-gradient(ellipse at center, #323e41, #20292b 75%);
+}
+
+.airspace-grid::before,
+.airspace-grid::after {
+  position: absolute;
+  content: "";
+  background: var(--console-line);
+}
+
+.airspace-grid::before {
+  inset: 0 auto 0 53%;
+  width: 1px;
+}
+
+.airspace-grid::after {
+  inset: 51% 0 auto;
+  height: 1px;
+}
+
+.radar-line {
+  position: absolute;
+  z-index: 1;
+  height: 1px;
+  transform-origin: 0 0;
+  background: var(--console-ink);
+}
+
+.radar-line-one {
+  top: 67%;
+  left: 24%;
+  width: 46%;
+  transform: rotate(-37deg);
+}
+
+.radar-line-two {
+  top: 36%;
+  left: 61%;
+  width: 36%;
+  transform: rotate(-24deg);
+  background: var(--console-signal);
+}
+
+.radar-line-three {
+  top: 19%;
+  left: 22%;
+  width: 59%;
+  transform: rotate(50deg);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--console-signal) 0 5px,
+    transparent 5px 10px
+  );
+}
+
+.radar-beacon {
+  position: absolute;
+  z-index: 1;
+  width: 0.6rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border: 1px solid var(--console-ink);
+  background: var(--console);
+  box-shadow: 0 0 0 4px var(--console);
+}
+
+.radar-beacon-one {
+  inset: 67% auto auto 24%;
+}
+
+.radar-beacon-two {
+  inset: 36% auto auto 61%;
+  border-color: var(--console-signal);
+  background: var(--console-signal);
+}
+
+.radar-beacon-three {
+  inset: 19% auto auto 22%;
+  border-color: var(--console-signal);
+}
+
+.portfolio-section {
+  padding-block: clamp(2.35rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.65rem;
+}
+
+.portfolio h2 {
+  font-size: clamp(2.2rem, 4.1vw, 3.75rem);
+  font-weight: 600;
+  letter-spacing: -0.062em;
+  line-height: 1;
+}
+
+.section-heading p {
+  color: var(--quiet);
+}
+
+.section-heading h2 + p {
+  margin-top: 0.65rem;
+}
+
+.capability-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem 3rem;
+}
+
+.capability-grid li {
+  border-top: 1px solid currentColor;
+  padding-top: 1.25rem;
+}
+
+.capability-grid h3 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.capability-proof {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.project-card {
+  display: flex;
+  overflow: hidden;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--card);
+}
+
+.project-visual {
+  display: grid;
+  min-height: 10.5rem;
+  padding: 1.35rem;
+  place-items: center;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--mono);
+}
+
+.arbitflux {
+  background: var(--arbitflux);
+  color: var(--arbitflux-ink);
+  --step-line: var(--arbitflux-line);
+}
+
+.project-status {
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.falcon9 {
+  --step-line: var(--falcon-line);
+  background: var(--falcon);
+  color: var(--falcon-ink);
+}
+
+.pipeline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1rem;
+  font-size: 0.72rem;
+}
+
+.pipeline li {
+  position: relative;
+  padding: 0.55rem;
+  border: 1px solid var(--step-line);
+  border-radius: 0.22rem;
+}
+
+.pipeline li + li::before {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1px);
+  width: 1rem;
+  height: 1px;
+  background: var(--step-line);
+  content: "";
+}
+
+.project-content {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.project-content h3 {
+  margin-block: 0.42rem 1rem;
+  font-size: clamp(1.45rem, 2.65vw, 2.12rem);
+  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+}
+
+.project-details {
+  display: grid;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.project-details dt {
+  font-weight: 600;
+}
+
+.project-details dd {
+  color: var(--quiet);
+}
+
+.project-links {
+  margin-top: auto;
+  border-top: 1px solid var(--line);
+}
+
+.aviation-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 1.25rem 2.5rem;
+  padding: clamp(1.45rem, 5vw, 3.45rem);
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--aviation);
+}
+
+.aviation-panel p {
+  max-width: 55ch;
+  color: var(--quiet);
+}
+
+.aviation-panel p + p {
+  margin-block: 0.65rem;
+}
+
+.aviation-panel .aviation-related {
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+}
+
+.aviation-related a {
+  margin-inline-start: 0.3rem;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.writing-list {
+  border-top: 1px solid var(--line);
+}
+
+.writing-list li {
+  border-bottom: 1px solid var(--line);
+}
+
+.writing-list a {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 1.05rem;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 500;
+}
+
+.writing-list time {
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
+.portfolio-footer {
+  border-top: 1px solid var(--line);
+  background: var(--card);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  padding-block: 1.7rem;
+}
+
+.portfolio-footer h2 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.portfolio-footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.2rem;
+}
+
+@media (max-width: 53rem) {
+  .portfolio-wrap {
+    width: calc(100% - 3rem);
+  }
+
+  .hero {
+    gap: 2rem;
+  }
+
+  .pipeline {
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+  }
+
+  .pipeline li + li::before {
+    display: none;
+  }
+}
+
+@media (max-width: 43rem) {
+  .portfolio-wrap {
+    width: calc(100% - 2rem);
+  }
+
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 0.75rem;
+    padding-block: 0.5rem 0.2rem;
+  }
+
+  .portfolio-nav {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .portfolio-nav {
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding-block: 2.85rem 2.4rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.2rem, 11.6vw, 5.25rem);
+  }
+
+  .airspace {
+    height: clamp(11rem, 53vw, 17rem);
+  }
+
+  .airspace-grid {
+    width: calc(100% - 1.65rem);
+    height: calc(100% - 1.65rem);
+  }
+
+  .section-heading {
+    flex-wrap: wrap;
+    align-items: start;
+  }
+
+  .project-grid,
+  .aviation-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .writing-list a {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .writing-list time {
+    grid-column: 1 / -1;
+  }
+
+  .footer-inner {
+    align-items: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.portfolio-page) {
+    scroll-behavior: auto;
+  }
+}

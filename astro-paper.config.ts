@@ -4,7 +4,7 @@ export default defineAstroPaperConfig({
   site: {
     url: "https://stanley-lucas.github.io",
     title: "Stan Space",
-    description: "A build log on systems, data engineering, and aerospace software — by Stanley Lucas.",
+    description: "Notes by Stanley Lucas on building products, software and AI tools, with an air traffic controller's eye.",
     author: "Stanley Lucas",
     profile: "https://github.com/stanley-lucas",
     ogImage: "default-og.jpg",
@@ -31,7 +31,7 @@ export default defineAstroPaperConfig({
   socials: [
     { name: "github",   url: "https://github.com/stanley-lucas" },
     { name: "x",        url: "https://x.com/stanleylucasdev" },
-    { name: "linkedin", url: "https://www.linkedin.com/in/stanley-lucas-dev/" },
+    { name: "linkedin", url: "https://www.linkedin.com/in/stanley-mairon-lucas/" },
     { name: "mail",     url: "mailto:stanleymairon1@gmail.com" },
   ],
   shareLinks: [
