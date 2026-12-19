@@ -28,9 +28,9 @@ const cases = [
     steps: ["SpaceX API", "Normalize + store", "FastAPI", "Streamlit"],
     stepsLabel: "Falcon 9 data pipeline",
     problem:
-      "Comparing Falcon 9 missions, booster landings, and reuse takes launch records from several endpoints.",
+      "Comparing Falcon 9 missions, booster landings, and reuse means bringing launch records together.",
     approach:
-      "I built a pipeline that normalizes those records and serves them to a Streamlit dashboard via FastAPI. I started with PostgreSQL to join launches and boosters, and deferred TimescaleDB until there was a baseline to measure.",
+      "A data pipeline and dashboard for exploring public Falcon 9 launch records. See the Projects page for the case study and data availability note.",
     repository: "https://github.com/stanley-lucas/falcon9-telemetry-dashboard",
   },
   {
@@ -42,7 +42,7 @@ const cases = [
     problem:
       "Amazon resellers pay for prep, subscriptions, and currency exchange on top of Amazon’s fees. When those costs sit in separate spreadsheets, it is hard to see what a product really earned.",
     approach:
-      "I built one place to follow a product from first analysis to purchase, stock, and sale, with every cost counted. Fixed rules score each opportunity, and AI explains the result.",
+      "An alpha project exploring how a reseller can follow a product from analysis through sale.",
     status: "Alpha. Open-source release in preparation.",
   },
 ];
@@ -51,8 +51,7 @@ const capabilities = [
   {
     title: "Find the real problem",
     body: "I talk to the people doing the job, write down the rules they work by, and decide what the first version needs and what can wait.",
-    proof:
-      "Founding partner at Sarcorps, where I help define features for search-and-rescue software.",
+    proof: "Product thinking grounded in day-to-day operational work.",
   },
   {
     title: "Build with AI",
@@ -63,14 +62,12 @@ const capabilities = [
   {
     title: "Keep live operations running",
     body: "I set priorities while the plan is changing, keep communication clear, and look after the data that other people depend on.",
-    proof:
-      "Radar approach controller since 2019, including an operation with 1,000+ aircraft movements in five days.",
+    proof: "Air traffic control in a safety-critical environment.",
   },
   {
     title: "Teach and bring people along",
     body: "I find where someone is stuck, adapt the training, and give feedback until they can do the job on their own.",
-    proof:
-      "Trained 10+ controllers to full qualification. Aeronautical English instructor, ICAO Level 6.",
+    proof: "Aeronautical English instruction.",
   },
 ];
 
@@ -93,9 +90,9 @@ const aviationPost = posts.find(({ id }) => id === "why-i-am-blogging");
           English instructor.
         </p>
         <p class="hero-intro">
-          I turn problems from demanding day-to-day work into software people
-          can use. I define what the first version must solve, build it with AI
-          tools, and teach people to use it.
+          I turn problems from demanding day-to-day work into software. I work
+          through product decisions, build with AI tools, and keep learning how
+          to make agent workflows useful.
         </p>
         <div class="hero-links">
           <a class="portfolio-button" href="#what-i-do">
@@ -238,25 +235,18 @@ const aviationPost = posts.find(({ id }) => id === "why-i-am-blogging");
               </a>
             )
           }
-          <p class="aviation-related">
-            Related aviation tool <a
-              class="portfolio-link"
-              href="https://vector.maverickatc.app/"
-              >Vector <IconArrowRight aria-hidden="true" /></a
-            >
-          </p>
         </div>
       </div>
     </section>
 
     <section
       class="portfolio-wrap portfolio-section writing-section"
-      aria-labelledby="writing-title"
+      aria-labelledby="blog-title"
     >
       <div class="section-heading">
         <div>
-          <h2 id="writing-title">Writing</h2>
-          <p>Build logs and engineering decisions from Stan Space.</p>
+          <h2 id="blog-title">Blog</h2>
+          <p>Notes on building products, software, and working with AI agents.</p>
         </div>
         <a class="portfolio-link" href={postsPath}
           >All articles <IconArrowRight aria-hidden="true" /></a
