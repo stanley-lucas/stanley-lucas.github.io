@@ -1,53 +1,9 @@
-body.portfolio-page {
-  --paper: #f7f5ee;
-  --ink: #202822;
-  --quiet: #4e5a52;
-  --line: #cbcfc3;
-  --signal: #9e391d;
-  --button: #24382e;
-  --button-ink: #fffdf6;
-  --card: #fdfbf6;
-  --arbitflux: #e5e9dc;
-  --arbitflux-ink: #2b4a3b;
-  --arbitflux-line: #839388;
-  --falcon: #f1ded0;
-  --falcon-ink: #73371e;
-  --falcon-line: #ad7b65;
-  --aviation: #e7ebe0;
-  --console: #252f32;
-  --console-ink: #e5ece8;
-  --console-line: #596769;
-  --console-signal: #f4a478;
-  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-[data-theme="dark"] body.portfolio-page {
-  --paper: #1d2522;
-  --ink: #f5f1e6;
-  --quiet: #bfc8bd;
-  --line: #59685e;
-  --signal: #ffb28c;
-  --button: #dbe6d1;
-  --button-ink: #1f2e25;
-  --card: #272f2b;
-  --arbitflux: #33453b;
-  --arbitflux-ink: #e0ecdf;
-  --arbitflux-line: #8f9f8e;
-  --falcon: #492f29;
-  --falcon-ink: #ffdfc9;
-  --falcon-line: #ac8979;
-  --aviation: #26372f;
-}
-
-.portfolio {
-  font-family: var(--font-app), system-ui, sans-serif;
+body {
   line-height: 1.55;
 }
 
-.portfolio a:focus-visible,
-.portfolio button:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid var(--signal);
   outline-offset: 4px;
 }
@@ -125,6 +81,9 @@ body.portfolio-page {
 }
 
 .portfolio-nav a:hover,
+.portfolio-nav a[aria-current="page"],
+.blog-nav a:hover,
+.blog-nav a[aria-current="page"],
 .portfolio-link:hover,
 .writing-list a:hover {
   color: var(--signal);
@@ -388,7 +347,10 @@ body.portfolio-page {
   margin-bottom: 1.65rem;
 }
 
-.portfolio h2 {
+.section-heading h2,
+.aviation-panel h2,
+.portfolio-footer h2,
+.page-heading h1 {
   font-size: clamp(2.2rem, 4.1vw, 3.75rem);
   font-weight: 600;
   letter-spacing: -0.062em;
@@ -582,6 +544,7 @@ body.portfolio-page {
 }
 
 .portfolio-footer {
+  margin-top: auto;
   border-top: 1px solid var(--line);
   background: var(--card);
 }
@@ -603,6 +566,161 @@ body.portfolio-page {
   display: flex;
   flex-wrap: wrap;
   gap: 0 1.2rem;
+}
+
+.page-main {
+  padding-block: clamp(2.35rem, 5vw, 4.5rem);
+}
+
+.page-heading {
+  margin-bottom: 1.65rem;
+}
+
+.page-heading p {
+  margin-top: 0.65rem;
+  color: var(--quiet);
+}
+
+.page-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1rem 3rem;
+}
+
+.blog-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 0.85rem;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.blog-nav a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+.writing-list .post-summary {
+  margin-top: 0.3rem;
+  color: var(--quiet);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.post-date {
+  color: var(--quiet);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.archive-year {
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.archive-month {
+  display: grid;
+  grid-template-columns: 8rem minmax(0, 1fr);
+  gap: 0.5rem 1rem;
+  margin-block: 1rem 2.5rem;
+}
+
+.archive-month > p {
+  padding-top: 1.05rem;
+  font-weight: 600;
+}
+
+.post-tag {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  padding-inline: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 0.22rem;
+  background: var(--card);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.post-tag:hover {
+  border-color: var(--signal);
+  color: var(--signal);
+}
+
+.article-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) minmax(0, 14rem);
+  justify-content: space-between;
+  gap: 3rem;
+  padding-block: 1rem clamp(2.35rem, 5vw, 4.5rem);
+}
+
+.article-title {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+.article-toc {
+  position: sticky;
+  top: 2rem;
+  max-height: calc(100vh - 4rem);
+  align-self: start;
+  overflow-y: auto;
+}
+
+.app-prose :is(h2, h3, h4) {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.app-prose > :first-child {
+  margin-top: 0;
+}
+
+html[data-theme] .app-prose .astro-code {
+  background: var(--card);
+}
+
+#pagefind-search mark {
+  background: var(--falcon);
+  color: var(--falcon-ink);
+}
+
+.adjacent-post {
+  display: flex;
+  width: 100%;
+  gap: 0.5rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  background: var(--card);
+}
+
+.adjacent-post:hover {
+  border-color: var(--signal);
+}
+
+.adjacent-post span {
+  color: var(--quiet);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 72rem) {
+  .article-layout {
+    grid-template-columns: minmax(0, 46rem);
+    justify-content: center;
+  }
+
+  .article-toc {
+    display: none;
+  }
 }
 
 @media (max-width: 53rem) {
@@ -670,7 +788,9 @@ body.portfolio-page {
   }
 
   .project-grid,
-  .aviation-panel {
+  .aviation-panel,
+  .page-split,
+  .archive-month {
     grid-template-columns: 1fr;
   }
 
@@ -678,7 +798,8 @@ body.portfolio-page {
     grid-template-columns: minmax(0, 1fr) auto;
   }
 
-  .writing-list time {
+  .writing-list time,
+  .writing-list .post-date {
     grid-column: 1 / -1;
   }
 
@@ -688,7 +809,7 @@ body.portfolio-page {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html:has(.portfolio-page) {
+  html {
     scroll-behavior: auto;
   }
 }

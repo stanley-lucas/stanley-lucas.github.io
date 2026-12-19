@@ -7,7 +7,7 @@ export default defineAstroPaperConfig({
     description: "Notes by Stanley Lucas on building products, software and AI tools, with an air traffic controller's eye.",
     author: "Stanley Lucas",
     profile: "https://github.com/stanley-lucas",
-    ogImage: "default-og.jpg",
+    ogImage: "og.png",
     lang: "en",
     timezone: "America/Sao_Paulo",
     dir: "ltr",

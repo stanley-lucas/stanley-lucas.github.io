@@ -1,30 +1,39 @@
 ---
-import type { HTMLAttributes } from "astro/types";
-import Socials from "./Socials.astro";
-import { useTranslations } from "@/i18n";
+import IconArrowRight from "@/assets/icons/IconArrowRight.svg";
+import { getAssetPath } from "@/utils/withBase";
+import config from "@/config";
 
-type Props = {
-  noMarginTop?: boolean;
-} & HTMLAttributes<"footer">;
-
-const { noMarginTop = false, class: className, ...attrs } = Astro.props;
-
-const t = useTranslations(Astro.currentLocale);
-const currentYear = new Date().getFullYear();
+const contactLabels = new Map([
+  ["github", "GitHub"],
+  ["linkedin", "LinkedIn"],
+  ["x", "X"],
+  ["mail", "Email"],
+]);
+const contactLinks = config.socials.flatMap(({ name, url }) => {
+  const label = contactLabels.get(name);
+  return label ? [{ url, label }] : [];
+});
+const rssPath = getAssetPath("rss.xml");
 ---
 
-<footer
-  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
-  {...attrs}
->
-  <div
-    class="border-border flex flex-col items-center justify-between border-t py-6 sm:flex-row-reverse sm:py-4"
-  >
-    <Socials />
-    <div class="my-2 flex flex-col items-center whitespace-nowrap sm:flex-row">
-      <span>{t.footer.copyright} &#169; {currentYear}</span>
-      <span class="hidden sm:inline">&nbsp;|&nbsp;</span>
-      <span>{t.footer.allRightsReserved}</span>
-    </div>
+<footer id="contact" class="portfolio-footer">
+  <div class="portfolio-wrap footer-inner">
+    <h2>Get in touch</h2>
+    <ul aria-label="Contact and updates">
+      {
+        contactLinks.map(({ label, url }) => (
+          <li>
+            <a class="portfolio-link" href={url}>
+              {label} <IconArrowRight aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a class="portfolio-link" href={rssPath}
+          >RSS feed <IconArrowRight aria-hidden="true" /></a
+        >
+      </li>
+    </ul>
   </div>
 </footer>
