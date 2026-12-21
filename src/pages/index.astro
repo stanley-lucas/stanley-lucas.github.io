@@ -45,6 +45,62 @@ const cases = [
       "An alpha project exploring how a reseller can follow a product from analysis through sale.",
     status: "Alpha. Open-source release in preparation.",
   },
+  {
+    id: "isis",
+    name: "Ísis",
+    category: "SARCORPS · Search and rescue mission coordination",
+    steps: ["Case management", "Search planning", "Sorties", "Briefing"],
+    stepsLabel: "Ísis search and rescue planning workflow",
+    problem:
+      "SAR coordination brings case management, search planning, and operational briefings together.",
+    approach:
+      "A mission support platform combining geospatial and probabilistic planning with terrestrial and maritime search, including drift simulation, and an AI assistant.",
+    status:
+      "Available for technical demonstration. Proof of concept at EXOP Carranca 2025.",
+  },
+  {
+    id: "atena",
+    name: "Atena",
+    category: "SARCORPS · Multi-agency disaster response",
+    steps: [
+      "Events + map",
+      "Missions + teams",
+      "Briefings",
+      "Decision history",
+    ],
+    stepsLabel: "Atena disaster response workflow",
+    problem:
+      "Multi-agency emergencies require a shared operational picture and a clear record of decisions.",
+    approach:
+      "An operational management platform connecting events, maps, missions, resources, teams, affected people, shelters, briefings, SITREPs, and decision history.",
+    status: "Request a demonstration.",
+  },
+  {
+    id: "maverick",
+    name: "Maverick ATC Simulator",
+    category: "Maverick ATC · Radar training",
+    steps: ["Scenarios", "Scope tools", "Warnings", "Radar picture"],
+    stepsLabel: "Maverick ATC simulator features",
+    problem:
+      "Practising air traffic control off position usually means outdated tools, or games that don't fit how controllers train.",
+    approach:
+      "A browser-based radar simulator built by controllers: scenarios you can set up and run again, tools built around the controller's workflow, and warnings that flag what matters.",
+    status: "Coming soon.",
+    website: "https://maverickatc.app/",
+  },
+  {
+    id: "vector",
+    name: "Maverick Vector",
+    category: "Maverick ATC · Flight planning",
+    steps: ["Map layers", "Search", "Procedures", "Flight plan"],
+    stepsLabel: "Maverick Vector features",
+    problem:
+      "Studying airspace means understanding how airspaces, airports, and routes relate to each other.",
+    approach:
+      "A free online flight planner and aeronautical map that brings navigation data, procedures, and airport information into one place.",
+    status: "Available now. Free.",
+    website: "https://maverickatc.app/vector/",
+  },
 ];
 
 const capabilities = [
@@ -183,6 +239,15 @@ const aviationPost = posts.find(({ id }) => id === "why-i-am-blogging");
                   >
                     Case study <IconArrowRight aria-hidden="true" />
                   </a>
+                  {project.website && (
+                    <a
+                      class="portfolio-link"
+                      href={project.website}
+                      aria-label={`${project.name} website`}
+                    >
+                      Website <IconArrowRight aria-hidden="true" />
+                    </a>
+                  )}
                   {project.repository && (
                     <a
                       class="portfolio-link"
@@ -246,7 +311,9 @@ const aviationPost = posts.find(({ id }) => id === "why-i-am-blogging");
       <div class="section-heading">
         <div>
           <h2 id="blog-title">Blog</h2>
-          <p>Notes on building products, software, and working with AI agents.</p>
+          <p>
+            Notes on building products, software, and working with AI agents.
+          </p>
         </div>
         <a class="portfolio-link" href={postsPath}
           >All articles <IconArrowRight aria-hidden="true" /></a
